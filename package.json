@@ -4,6 +4,7 @@
   "description": "Манпу: аниме, новости и ваш профиль на одной странице",
   "version": "1.3.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Manpu",
   "main": "dist/main.cjs",
   "scripts": {
@@ -25,6 +26,7 @@
       "output": "release/manpu-1.3.0"
     },
     "files": [
+      "LICENSE",
       "dist/**/*",
       "package.json",
       "!**/prebuilds/!(${platform}-${arch})/**",

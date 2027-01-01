@@ -54,7 +54,8 @@ def build(arch):
                 else:
                     with dest.open(info, 'w') as writer:
                         shutil.copyfileobj(reader, writer)
-        dest.writestr(app + 'package.json', json.dumps({k: pkg[k] for k in ('name', 'main', 'version', 'productName')}))
+        dest.writestr(app + 'package.json', json.dumps({k: pkg[k] for k in ('name', 'main', 'version', 'productName', 'license')}))
+        dest.write('LICENSE', app + 'LICENSE')
         for path in Path('dist').iterdir():
             if path.suffix in {'.woff2', '.txt', '.bin', '.cjs', '.js', '.css', '.svg', '.png', '.json', '.html'}:
                 dest.write(path, app + path.as_posix())

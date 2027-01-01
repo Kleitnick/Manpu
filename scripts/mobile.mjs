@@ -24,8 +24,9 @@ writeFileSync(outdir + '/manifest.webmanifest', JSON.stringify({
   display: 'standalone', theme_color: '#070708', background_color: '#070708', icons,
 }))
 copyFileSync('mobile/index.html', outdir + '/index.html')
+copyFileSync('LICENSE', outdir + '/LICENSE.txt')
 const assets = [...Object.keys(result.metafile.outputs).map(path => path.split('/').pop()),
-  ...icons.map(i => i.src), 'index.html', 'manifest.webmanifest']
+  ...icons.map(i => i.src), 'index.html', 'manifest.webmanifest', 'LICENSE.txt']
 const hash = createHash('sha256')
 for (const name of assets) hash.update(readFileSync(outdir + '/' + name))
 const version = hash.digest('hex').slice(0, 16)
