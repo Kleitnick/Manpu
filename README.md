@@ -16,7 +16,7 @@
 
 - Mac: [Apple Silicon](https://github.com/Kleitnick/Manpu/releases/latest/download/Manpu-macOS-arm64.zip) или [Intel](https://github.com/Kleitnick/Manpu/releases/latest/download/Manpu-macOS-x64.zip), macOS 13 и новее. Нотаризации Apple нет, система может заблокировать первый запуск.
 - Android 8 и новее: [APK](https://github.com/Kleitnick/Manpu/releases/latest/download/Manpu-Android.apk).
-- iPhone и iPad: [веб-версия](https://kleitnick.github.io/Manpu/). Откройте её в Safari и добавьте на экран «Домой».
+- iPhone и iPad: откройте [сайт](https://kleitnick.github.io/Manpu/) в Safari, он покажет, как добавить Манпу на экран «Домой». В самом браузере смотреть нельзя, только с иконки.
 
 На телефоне функций меньше: поиск, каталог, расписание, полка и просмотр.
 
@@ -40,7 +40,7 @@
 
 И не будет. Apple просит подтвердить права на видео, которое показывает приложение, а здесь оно идёт из чужих плееров, и таких прав у проекта нет. Приложения, похожие на обёртку над сайтом, там тоже отклоняют. Плюс аккаунт разработчика стоит 99 долларов в год, а Манпу бесплатный.
 
-Поэтому на iPhone и iPad есть только веб-версия.
+Поэтому на iPhone и iPad Манпу ставится с сайта, через экран «Домой».
 
 ## Данные
 
