@@ -99,7 +99,8 @@ export function Title({ card }: { card: Card }) {
             <p className="facts">{[d?.year, d?.kind, d?.status, d?.episodes && episodesText(Number(d.episodes) || 0), d?.studios?.[0]].filter(Boolean).join(' · ')}</p>
             <div className="ratings">{ratings.map(([k, name]) => <span key={k}><b>{d!.ratings![k].toFixed(1)}</b>{name}</span>)}</div>
             <div className="buttons">
-              <button className="btn main" disabled={videos.data?.length === 0} onClick={() => play(full)}><Play fill="currentColor" />{p ? 'Продолжить серию ' + p.episode : 'Смотреть'}</button>
+              {window.mobile && videos.data?.length === 0 ? <button className="btn main" onClick={() => api.openLink('https://yummyani.me/catalog/item/' + full.slug)}>На YummyAnime</button> :
+              <button className="btn main" disabled={videos.data?.length === 0} onClick={() => play(full)}><Play fill="currentColor" />{p ? 'Продолжить серию ' + p.episode : 'Смотреть'}</button>}
               {!window.mobile && <button className="btn" disabled={videos.data?.length === 0} onClick={() => play(full, undefined, true)}><Users />Вместе</button>}
               <button className="btn" aria-pressed={!!entry?.favorite} onClick={() => toggle(full)}>{entry?.favorite ? <BookmarkCheck /> : <Bookmark />}{entry?.favorite ? 'На полке' : 'На полку'}</button>
               {comic.data && <button className="btn rise" data-in="" onClick={() => go({ page: 'comic', card: comic.data! })}><BookOpen />Манга</button>}

@@ -1,5 +1,11 @@
 name: macOS
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: 'Existing draft tag to attach the archives to (optional)'
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -8,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: arm64, runner: macos-15 }
+          - { arch: arm64, runner: macos-latest }
           - { arch: x64, runner: macos-15-intel }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
@@ -47,3 +53,23 @@ jobs:
           name: mac-${{ matrix.arch }}
           path: Manpu-macOS-*.zip
           compression-level: 0
+  attach:
+    needs: package
+    if: inputs.draft != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mac-*
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.draft }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          sha256sum Manpu-macOS-*.zip
+          gh release upload "$TAG" Manpu-macOS-*.zip

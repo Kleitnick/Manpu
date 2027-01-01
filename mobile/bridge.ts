@@ -12,7 +12,13 @@ import { makeRecap, recapMonths } from '../src/recap.ts'
 import { PhoneLibrary } from './library.ts'
 
 const db = new PhoneLibrary(localStorage)
-let config = normalizeConfig(db.read('config', defaults))
+// Yummy only allows frames on the publisher's own sites.
+function phoneConfig(value: typeof defaults) {
+  const settings = normalizeConfig({ ...value, strict: false })
+  settings.playerOrder = settings.playerOrder.filter(name => name !== 'Yummy')
+  return settings
+}
+let config = phoneConfig(db.read('config', defaults))
 const net = new Requests(fetch.bind(window), db)
 const other = new Requests(fetch.bind(window), db)
 const community = new Community(other, db, () => config.token)
@@ -45,7 +51,7 @@ const desktop = async (): Promise<never> => { throw Error('Эта функция
 const idle = () => () => {}
 const api: API = {
   async init() { return { config, entries: db.entries() } },
-  async save(value) { return config = db.write('config', normalizeConfig(value)) },
+  async save(value) { return config = db.write('config', phoneConfig(value)) },
   async favorite(card) { return db.change(card, 'favorite') },
   async forget(slug) {
     const entry = db.entries().find(e => e.card.slug === slug)
@@ -116,7 +122,7 @@ const api: API = {
   },
   async videos(slug) {
     return (await videos(slug)).matrix.map(v => ({ ...v, players: v.players.map(p =>
-      ({ ...p, episodes: p.episodes.filter(e => e.known) })).filter(p => p.episodes.length) })).filter(v => v.players.length)
+      ({ ...p, episodes: p.episodes.filter(e => e.known && e.host !== 'yummyplayer.me') })).filter(p => p.episodes.length) })).filter(v => v.players.length)
   },
   async play(card, _mirror, id) {
     const job = ++session
@@ -124,9 +130,14 @@ const api: API = {
     try {
       const data = await videos(card.slug)
       if (job !== session) return
-      const all = choices(data.matrix, config).filter(v => v.video.known)
-      const choice = all.find(v => v.video.videoId === id) ?? initialChoice(all, undefined, db.entries().find(e => e.card.slug === card.slug)?.progress)
-      if (!choice) return status({ state: 'empty', slug: card.slug, host: '', blocked: 0, message: 'Попробуйте другой тайтл или измените настройки плееров.' })
+      const options = choices(data.matrix, config)
+      const all = options.filter(v => v.video.known && v.video.host !== 'yummyplayer.me')
+      const requested = options.find(v => v.video.videoId === id)
+      const choice = requested ? all.find(v => v.video.videoId === id)
+        ?? all.find(v => v.episode === requested.episode && v.voiceKey === requested.voiceKey)
+        ?? all.find(v => v.episode === requested.episode)
+        : initialChoice(all, undefined, db.entries().find(e => e.card.slug === card.slug)?.progress)
+      if (!choice) return status({ state: 'empty', slug: card.slug, host: '', blocked: 0, message: 'Эту серию можно поискать на сайте YummyAnime.' })
       current = { card, data, all, choice }
       select(choice)
     } catch (e) { if (job === session) throw e }

@@ -62,7 +62,7 @@ export function Settings({ part }: { part?: string }) {
             <GripVertical /><b>{i + 1}</b><span>{name}</span>
             <button className="icon" aria-label={name + ' выше'} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp /></button><button className="icon" aria-label={name + ' ниже'} disabled={i === cfg.playerOrder.length - 1} onClick={() => move(i, i + 1)}><ArrowDown /></button>
           </li>))}</ol>
-        {switches.filter(([k]) => !window.mobile || k === 'strict').map(([k, name, hint]) => <button key={k} className="toggle" role="switch" aria-checked={!!cfg[k]} onClick={() => save({ [k]: !cfg[k] })}><span>{name}<small className="dim">{hint}</small></span><i /></button>)}
+        {!window.mobile && switches.map(([k, name, hint]) => <button key={k} className="toggle" role="switch" aria-checked={!!cfg[k]} onClick={() => save({ [k]: !cfg[k] })}><span>{name}<small className="dim">{hint}</small></span><i /></button>)}
       </div></section>
       {!window.mobile && <><section id="places"><h2>Другие сайты</h2><div><Places /><p className="dim">Вход и регистрация проходят на странице самого сайта, пароль программа не видит. Оттуда берутся имя и списки аниме.</p></div></section>
       <PrivacySettings />

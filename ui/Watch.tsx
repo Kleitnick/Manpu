@@ -68,7 +68,7 @@ export function Watch({ card, stream: s, restart, together }: { card: Card; toge
             <h2>{s.state === 'confirm' ? 'Незнакомый домен' : s.state === 'empty' ? 'Нет доступных серий' : 'Видео не запустилось'}</h2><p>{s.message}</p>
             {s.failures?.map((f) => <p key={f.player} className="dim">{f.player}: {f.reason}</p>)}
             <div className="buttons">{s.pendingHost ? <><button className="btn main" onClick={() => api.confirmHost(s.pendingHost!, true)}>Открыть {s.pendingHost}</button><button className="btn" onClick={() => api.confirmHost(s.pendingHost!, false)}>Не открывать</button></> :
-              <><button className="btn main" onClick={() => restart(false)}>Повторить</button>{!window.mobile && <button className="btn" onClick={() => restart(true)}><RefreshCw />Через другое зеркало</button>}</>}</div>
+              <><button className="btn main" onClick={() => restart(false)}>Повторить</button>{window.mobile ? <button className="btn" onClick={() => api.openLink('https://yummyani.me/catalog/item/' + card.slug)}>На YummyAnime</button> : <button className="btn" onClick={() => restart(true)}><RefreshCw />Через другое зеркало</button>}</>}</div>
           </div>
         )}
       </div>
@@ -76,6 +76,7 @@ export function Watch({ card, stream: s, restart, together }: { card: Card; toge
         {!window.mobile && <div className="tabs side-tabs" role="group" aria-label="Боковая панель"><button aria-pressed={panel === 'room'} onClick={() => side('room')}>Вместе</button><button aria-pressed={panel === 'video'} onClick={() => side('video')}>Серии и плеер</button></div>}
         {panel === 'room' ? <RoomPanel /> : <>
         <h2>Плеер</h2>
+        {window.mobile && <button className="link" onClick={() => api.openLink('https://yummyani.me/catalog/item/' + card.slug)}>Открыть на YummyAnime</button>}
         <div className="watch-players">{players.map((name) => { const v = forPlayer(name); return <button key={name} disabled={!v} aria-pressed={name === now?.player} onClick={() => select(v)}>{name === now?.player && <Check />}{name}</button> })}</div>
         <label>Озвучка<select value={now?.voiceKey ?? ''} disabled={!now} onChange={(e) => select(best(all.filter((v) => v.voiceKey === e.target.value && v.episode === now?.episode)))}>
           {!now && <option value="">Загружаем</option>}
