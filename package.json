@@ -1,0 +1,76 @@
+{
+  "name": "manpu-desktop",
+  "productName": "Manpu",
+  "description": "Манпу: аниме, новости и ваш профиль на одной странице",
+  "version": "1.3.0",
+  "private": true,
+  "author": "Manpu",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "pack": "npm run check && npm run build && electron-builder --win dir && node scripts/start.mjs",
+    "setup": "node scripts/setup.mjs",
+    "pack:mac": "node scripts/build.mjs --mac && python -B scripts/mac.py",
+    "mobile": "node scripts/mobile.mjs",
+    "apk": "node scripts/mobile.mjs && node scripts/android.mjs",
+    "shots": "npm run build && node scripts/shots.mjs"
+  },
+  "build": {
+    "appId": "local.personal.manpu",
+    "directories": {
+      "output": "release/manpu-1.3.0"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!**/prebuilds/!(${platform}-${arch})/**",
+      "!node_modules/bare-*/prebuilds/**",
+      "!node_modules/**/{test,tests,example,examples,docs,*.md,CMakeLists.txt,*.c,*.h}"
+    ],
+    "win": {
+      "signExecutable": false,
+      "icon": "dist/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.2",
+    "@fontsource/comfortaa": "^6.0.2",
+    "@fontsource/cormorant": "^6.0.2",
+    "@fontsource/forum": "^6.0.1",
+    "@fontsource/marck-script": "^6.0.0",
+    "@fontsource/old-standard-tt": "^6.0.2",
+    "@fontsource/oswald": "^6.0.2",
+    "@fontsource/philosopher": "^6.0.2",
+    "@fontsource/playfair-display": "^6.0.2",
+    "@fontsource/poiret-one": "^6.0.2",
+    "@fontsource/press-start-2p": "^6.0.1",
+    "@fontsource/yeseva-one": "^6.0.2",
+    "@ghostery/adblocker": "^2.20.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@webgpu/types": "^0.1.74",
+    "anime4k-webgpu": "^1.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "linkedom": "^0.18.15",
+    "lucide-react": "^1.96.0",
+    "png-to-ico": "^3.0.2",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "hyperdht": "^6.37.0"
+  }
+}

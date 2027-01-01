@@ -1,0 +1,15 @@
+{
+  "response": {
+    "genres": [
+      {
+        "title": "Бисёнэн",
+        "href": "bisenen",
+        "value": 2,
+        "more_titles": [
+          "Бисёнен"
+        ],
+        "group_id": -1
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "response": {
+    "anime_id": 1274,
+    "anime_url": "saga-o-vinlande",
+    "title": "Сага о Винланде",
+    "poster": {
+      "big": "//static.yani.tv/posters/big/1636691037.webp"
+    },
+    "episodes": {
+      "count": 24,
+      "aired": 24,
+      "next_date": 0,
+      "prev_date": 0
+    },
+    "blocked_in": [
+      "IN"
+    ],
+    "rating": {
+      "average": 9.10693263559679,
+      "counters": 9174,
+      "kp_rating": 8.5,
+      "imdb_rating": 8.8,
+      "shikimori_rating": 8.79709660413265,
+      "anidub_rating": 0,
+      "myanimelist_rating": 8.78,
+      "worldart_rating": 0
+    },
+    "studios": [
+      {
+        "id": 50,
+        "title": "Wit Studio",
+        "uri": "witstudio",
+        "url": "/catalog/studio/witstudio"
+      }
+    ],
+    "year": 2019,
+    "genres": [
+      {
+        "title": "Сэйнэн",
+        "url": "/catalog/category/sejnen",
+        "id": 10,
+        "alias": "sejnen"
+      }
+    ],
+    "random_screenshots": [
+      {
+        "time": -21,
+        "id": 609344103,
+        "episode": "1",
+        "sizes": {
+          "small": "https://z.tut-video.net/data/1274/1/frames/mxh6zx5w/1.avif",
+          "full": "https://z.tut-video.net/data/1274/1/frames/mxh6zx5w/1.avif"
+        }
+      }
+    ],
+    "viewing_order": [
+      {
+        "anime_id": 1274,
+        "anime_url": "saga-o-vinlande",
+        "title": "Сага о Винланде",
+        "poster": {
+          "big": "//static.yani.tv/posters/big/1636691037.webp"
+        },
+        "data": {
+          "text": "адаптация манги",
+          "id": 3344,
+          "index": 0
+        }
+      },
+      {
+        "anime_id": 37420,
+        "anime_url": "ponkotsuland-saga",
+        "title": "Сага о Понкоцуланде",
+        "poster": {
+          "big": "//static.yani.tv/posters/big/937562952.webp"
+        },
+        "data": {
+          "text": "продолжение",
+          "id": 3344,
+          "index": 1
+        }
+      }
+    ]
+  }
+}

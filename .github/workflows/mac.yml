@@ -1,0 +1,49 @@
+name: macOS
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, runner: macos-15 }
+          - { arch: x64, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+      - run: node scripts/build.mjs --mac
+      - name: Package, sign locally and launch
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          python3 scripts/mac.py "$ARCH"
+          ditto -x -k "release/Manpu-macOS-$ARCH.zip" .
+          codesign --force --deep --sign - Manpu.app
+          codesign --verify --deep --strict Manpu.app
+          bin=Manpu.app/Contents/MacOS/Electron
+          ELECTRON_RUN_AS_NODE=1 "$bin" -e "require('./Manpu.app/Contents/Resources/app/node_modules/hyperdht'); require('node:sqlite')"
+          MANPU_QUIET=1 MANPU_PROFILE="$RUNNER_TEMP/test" "$bin" &
+          pid=$!
+          sleep 12
+          kill -0 "$pid"
+          kill "$pid"
+          ditto -c -k --keepParent Manpu.app "Manpu-macOS-$ARCH.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: Manpu-macOS-*.zip
+          compression-level: 0

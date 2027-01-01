@@ -1,0 +1,18 @@
+{
+  "response": [
+    {
+      "anime_id": 27073,
+      "anime_url": "volshebnye-sestry-lulutto-lilli-chast-2",
+      "title": "Волшебные сёстры Лулутто Лилли | Часть 2",
+      "poster": {
+        "big": "//static.yani.tv/posters/big/1636975475.webp"
+      },
+      "episodes": {
+        "aired": 12,
+        "next_date": 1797773400,
+        "count": 12,
+        "prev_date": 1797168600
+      }
+    }
+  ]
+}

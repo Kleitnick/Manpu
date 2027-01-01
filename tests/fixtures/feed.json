@@ -1,0 +1,43 @@
+{
+  "response": {
+    "new_videos": [
+      {
+        "anime_id": 10468,
+        "anime_url": "o-moem-pererozhdenii-mech-2",
+        "title": "О моём перерождении в меч 2",
+        "poster": {
+          "big": "//static.yani.tv/posters/big/1637000439.webp"
+        },
+        "ep_title": "11",
+        "video_id": 1511410,
+        "player_title": "Плеер CVH",
+        "dub_title": "Озвучка JAM",
+        "date": 1798375488
+      }
+    ],
+    "top_carousel": {
+      "year": 27,
+      "season": 1,
+      "items": [
+        {
+          "anime_id": 19733,
+          "anime_url": "rubezh-shangri-la-lyubitel-igroshlaka-brosaet-vyzov-top-igre-3",
+          "title": "Рубеж Шангри-Ла: Любитель игрошлака бросает вызов топ-игре 3",
+          "poster": {
+            "big": "//static.yani.tv/posters/big/1636997208.webp"
+          }
+        }
+      ]
+    },
+    "announcements": [
+      {
+        "anime_id": 45000,
+        "anime_url": "tensei-shita-daiseijo-wa-seijo-de-aru-koto-wo-hitakakusu-2nd-season",
+        "title": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu 2nd Season",
+        "poster": {
+          "big": "//static.yani.tv/posters/big/1041894015.webp"
+        }
+      }
+    ]
+  }
+}
